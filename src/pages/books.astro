@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import books from '../data/books.json';
-import { pageTitle, site } from '../lib/data';
+import { pageTitle, site, SITE_NAME } from '../lib/data';
 import KouzaBanner from '../components/KouzaBanner.astro';
 
-// おすすめ参考書・問題集（Amazon アソシエイト）。過去問道場の「おすすめ参考書」ページにならい、本の紹介は問題ページではなくここにまとめる。
+// 参考書・問題集（Amazon アソシエイト）。「おすすめ」「定番」など評価の字は書かない（12-17）。過去問道場の「おすすめ参考書」ページにならい、本の紹介は問題ページではなくここにまとめる。
 const href = (asin: string) => `https://www.amazon.co.jp/dp/${asin}/?tag=${site.amazonTag}`;
 const item = (k: string) => books.items[k as keyof typeof books.items];
 const groups = [
@@ -13,11 +13,11 @@ const groups = [
   { h: '電卓', note: '試験会場では電卓が貸与されます。同じ機種で操作に慣れておくと本番で迷いません。', keys: books.page.both },
 ];
 ---
-<Base title={pageTitle('おすすめ参考書・問題集')} description="測量士・測量士補試験の独学で使われている定番の参考書・問題集と、試験会場で貸与される電卓と同じ機種。" path="/books/">
+<Base title={pageTitle('参考書・問題集')} description="測量士・測量士補試験の参考書・問題集と、試験会場で貸与される電卓と同じ機種。" path="/books/">
   <main class="max-w-3xl mx-auto px-4 py-8">
-    <nav class="text-sm text-ink-soft mb-2"><a href="/">トップ</a> ／ おすすめ参考書・問題集</nav>
-    <h1 class="text-2xl mb-2">おすすめ参考書・問題集</h1>
-    <p class="text-sm text-ink-soft mb-6">独学で使われている定番だけを選んでいます。<span class="text-ink-faint">（PR：リンク先は Amazon です）</span></p>
+    <nav class="text-sm text-ink-soft mb-2"><a href="/">トップ</a> ／ 参考書・問題集</nav>
+    <h1 class="text-2xl mb-2">参考書・問題集</h1>
+    <p class="text-sm text-ink-soft mb-6"><span class="inline-block text-xs px-2 py-0.5 mr-2 rounded-full border border-line text-ink-soft">PR（広告）</span>このサイトの過去問と合わせて使う本を、目的ごとに並べています。リンク先は Amazon です。</p>
     <div class="space-y-8">
       {groups.map((g) => (
         <section>
@@ -39,6 +39,6 @@ const groups = [
       <p class="text-sm text-ink-soft mb-3">以下は広告です（当サイトが選んだものではありません）。</p>
       <KouzaBanner always />
     </section>
-    <p class="text-xs text-ink-faint mt-8 leading-relaxed">当サイトは Amazon.co.jp を宣伝しリンクすることによって紹介料を得られる、Amazon アソシエイト・プログラムの参加者です。</p>
+    <p class="text-xs text-ink-faint mt-8 leading-relaxed">Amazonのアソシエイトとして、{SITE_NAME}は適格販売により収入を得ています。</p>
   </main>
 </Base>
