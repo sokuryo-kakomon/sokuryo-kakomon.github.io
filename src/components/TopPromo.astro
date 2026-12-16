@@ -1,0 +1,51 @@
+---
+// トップだけ：左に講座の広告（A8.net・東京法経学院・素材ID 068 の画像）、右に運営者のサービス「ここの登記簿」を並べる。
+// A8 のコードは書き換えずにそのまま出す。広告と自社の案内は札の色で分ける（広告＝茶のチップ、自社＝藍のチップ）。
+// 自社のカードは、うすい緑の地に白い箱。アイコンの右に名前・一言・ボタン。
+const a8 = `<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFU+G2RNM+1NVU+6CWQP" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www29.a8.net/svt/bgt?aid=261112170027&wid=003&eno=01&mid=s00000007761001068000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BGJFU+G2RNM+1NVU+6CWQP" alt="">`;
+---
+<div class="tp-row">
+  <template data-ad>
+  <div class="card tp-card">
+    <p class="tp-lab"><span class="tp-chip tp-chip-pr">PR（広告）</span>講座で学ぶなら</p>
+    <div class="tp-ad" role="group" aria-label="広告：東京法経学院 測量士補講座"><Fragment set:html={a8} /></div>
+  </div>
+  </template>
+  <a href="https://kokonotoukibo.jp/?from=sokuryo" target="_blank" rel="noopener" class="card tp-card tp-ko-link">
+    <p class="tp-lab"><span class="tp-chip tp-chip-ko">運営者のサービス</span></p>
+    <span class="tp-ko">
+      <img src="/kokono-icon.svg" alt="" width="128" height="128" loading="lazy" class="tp-ko-ico" />
+      <span class="tp-ko-t">
+        <span class="tp-ko-name">ここの登記簿</span>
+        <span class="tp-ko-txt">地図で選んで、登記簿を取る。</span>
+        <span class="tp-ko-btn">地図を開く →</span>
+      </span>
+    </span>
+  </a>
+</div>
+<style>
+.tp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:16px}
+.tp-card{padding:16px;display:flex;flex-direction:column;border:1px solid #e3d9c4}
+.tp-lab{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12px;color:#6b5d4f}
+.tp-chip{display:inline-block;font-size:12px;font-weight:700;line-height:1;padding:5px 9px;border-radius:999px}
+.tp-chip-pr{background:#efe7d3;color:#6b5d4f;border:1px solid #e3d9c4}
+.tp-chip-ko{background:#fff;color:#2f4f6f;border:1px solid #c5d3e0}
+.tp-ad{position:relative;flex:1;display:flex;align-items:center;justify-content:center}
+.tp-ad :global(a){display:block;line-height:0}
+.tp-ad :global(a img){max-width:100%;height:auto}
+.tp-ad :global(img[width="1"]){position:absolute;left:0;bottom:0}
+.tp-ko-link{text-decoration:none;color:inherit;background:#eef2e4;border-color:#dce4cc}
+.tp-ko{flex:1;display:flex;align-items:center;justify-content:center;gap:26px;border-radius:14px;padding:20px 24px;background:#fff}
+.tp-ko-ico{flex:none;border-radius:27px;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.tp-ko-t{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.tp-ko-name{font-size:36px;font-weight:700;line-height:1.2;color:#2b2118}
+.tp-ko-txt{font-size:18px;color:#6b5d4f;margin-top:6px}
+.tp-ko-btn{margin-top:16px;background:#5b7539;color:#fff;font-weight:700;font-size:16px;padding:12px 28px;border-radius:999px;white-space:nowrap;transition:background .15s}
+.tp-ko-link:hover .tp-ko-btn{background:#46592c}
+/* トップでは下の「ここの登記簿」の帯を出さない（同じ案内が2つ続くため） */
+:global(body:has(.tp-row) .kokono-banner){display:none}
+@media (min-width:521px) and (max-width:1000px){.tp-ko{gap:18px;padding:18px}.tp-ko-ico{width:84px;height:84px;border-radius:18px}.tp-ko-name{font-size:28px}.tp-ko-txt{font-size:14px}.tp-ko-btn{font-size:15px;padding:10px 22px;margin-top:12px}}
+@media (max-width:520px){.tp-ko{gap:14px;padding:16px}.tp-ko-ico{width:84px;height:84px;border-radius:18px}.tp-ko-name{font-size:26px}.tp-ko-txt{font-size:14px}.tp-ko-btn{font-size:15px;padding:10px 22px;margin-top:12px}}
+</style>

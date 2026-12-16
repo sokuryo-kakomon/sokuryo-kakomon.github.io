@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import TopHome from '../components/TopHome.astro';
-import KouzaBanner from '../components/KouzaBanner.astro';
+import TopPromo from '../components/TopPromo.astro';
 import { SITE_NAME, categories, shiQuestions, site, yearSpan } from '../lib/data';
 
 // トップは測量士（午前）。測量士補は /hoshi/
@@ -24,7 +24,7 @@ const jsonLd = {
   <TopHome exam="shi" bg="測">
   <!-- 講座の広告（1画面目のすぐ下・AdSense の審査の間は1枚だけ。2枚目は /books/） -->
   <section>
-    <KouzaBanner only={0} />
+    <TopPromo />
   </section>
 
   <!-- つかい方 -->
