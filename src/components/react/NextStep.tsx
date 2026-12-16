@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import books from '../../data/books.json';
 import siteJson from '../../data/site.json';
 
@@ -15,16 +16,22 @@ export default function NextStep({ weak, passed }: { weak?: Weak; passed: boolea
   const paid = typeof document !== 'undefined' && document.documentElement.dataset.plan === 'paid';
   const bookKey = weak ? B.bunya?.[weak.slug] : undefined;
   const book = bookKey ? B.items[bookKey] : undefined;
+  const pr = !paid && !passed && !!weak;
+  useEffect(() => {
+    const w = window as unknown as { __hit?: (k: string, e: string) => void };
+    if (!paid) w.__hit?.('kekka:ai', 'show');
+    if (pr) w.__hit?.('kekka:kouza', 'show');
+  }, [paid, pr]);
   return (
     <div className="card p-5">
       <h2 className="text-lg mb-2">次の一手</h2>
       {paid ? (
         <p className="text-sm">弱い分野は <a href="/progress/">成績表の弱点まとめ</a> で、AI の弱点分析と一緒に見られます。</p>
       ) : (
-        <p className="text-sm">解いた記録から弱い分野を並べ、AI が弱点を分析します（<a href="/ai/">有料プラン・月額980円</a>）。</p>
+        <p className="text-sm" data-hit="kekka:ai">解いた記録から弱い分野を並べ、AI が弱点を分析します（<a href="/ai/">有料プラン・月額980円</a>）。</p>
       )}
-      {!paid && !passed && weak && (
-        <div className="mt-4 pt-3 border-t border-line text-sm space-y-1.5">
+      {pr && weak && (
+        <div className="mt-4 pt-3 border-t border-line text-sm space-y-1.5" data-hit="kekka:kouza">
           <p><span className="inline-block text-[.7rem] px-2 py-0.5 mr-2 rounded-full border border-line text-ink-soft">PR（広告）</span>正答率が低かった分野：<b>{weak.name}</b>（{weak.got}/{weak.of}）</p>
           {book ? (
             <p>この分野を扱う本：<a href={`https://www.amazon.co.jp/dp/${book.asin}/?tag=${TAG}`} target="_blank" rel="sponsored noopener">{book.title}</a>（Amazon）</p>

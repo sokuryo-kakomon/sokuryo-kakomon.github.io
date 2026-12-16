@@ -44,6 +44,9 @@ const aiEndpoint = import.meta.env.PUBLIC_AI_ENDPOINT || '';
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet" />
   {/* 有料プランの印。<html data-plan="paid"> を付け、広告（AdSense・講座・本の PR）を読み込まない。参考書・講座のページ（data-ad-always）は除く */}
   <script is:inline>try { if (+localStorage.getItem('sokuryo_plan_until') > Date.now()) document.documentElement.dataset.plan = 'paid'; } catch (e) {}</script>
+  {/* 広告と自社の案内の数え（場所:品 と show/click だけを中継サーバーへ。IP・成績は送らない）。show は 10回に1回だけ送る */}
+  <script is:inline define:vars={{ ep: aiEndpoint }}>window.__hit = function (k, e) { try { if (!ep || !k) return; if (e === 'show' && Math.random() >= 0.1) return; navigator.sendBeacon(ep + '/hit', new Blob([JSON.stringify({ k: k, e: e })], { type: 'text/plain' })); } catch (x) {} };
+  document.addEventListener('click', function (ev) { var t = ev.target && ev.target.closest ? ev.target.closest('[data-hit] a, a[data-hit]') : null; if (!t) return; var w = t.closest('[data-hit]'); if (w) window.__hit(w.getAttribute('data-hit'), 'click'); }, true);</script>
   {/* AdSense は有料プランの間は読み込まない */}
   <script is:inline define:vars={{ client: site.adsenseClient }}>if (document.documentElement.dataset.plan !== 'paid') { var s = document.createElement('script'); s.async = true; s.crossOrigin = 'anonymous'; s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + client; document.head.appendChild(s); }</script>
   {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
@@ -65,6 +68,7 @@ const aiEndpoint = import.meta.env.PUBLIC_AI_ENDPOINT || '';
     document.querySelectorAll('template[data-ad]').forEach(function (t) {
       if (!paid || t.hasAttribute('data-ad-always')) t.replaceWith(t.content.cloneNode(true)); else t.remove();
     });
+    document.querySelectorAll('[data-hit]').forEach(function (el) { window.__hit && window.__hit(el.getAttribute('data-hit'), 'show'); });
     try {
       var code = localStorage.getItem('sokuryo_ai_code') || '';
       code = code.replace(/^"|"$/g, '');

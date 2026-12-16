@@ -158,6 +158,9 @@ async function bump(kv: KVNamespace, key: string, ttlDays: number) {
 // 使われ方の記録（日ごとの回数と人数だけ。IP は残さない）。2年あまり残す。
 // stat:日付:free_q（無料の質問）・free_u（無料で使った人）・paid_q・paid_u・grade（記述の採点）・analyze（弱点分析）
 const tally = (kv: KVNamespace, day: string, what: string) => bump(kv, `stat:${day}:${what}`, 800);
+// 広告の数え（/hit）：場所:品 の組（top＝トップ・books＝参考書ページ・kekka＝模擬試験の結果）
+const HIT_KEYS = new Set(['top:kouza', 'top:kokono', 'books:kouza', 'kekka:kouza', 'kekka:ai']);
+const HIT_CAP = 25;
 
 function validMessages(m: unknown): m is Anthropic.MessageParam[] {
   if (!Array.isArray(m) || m.length === 0 || m.length > MAX_TURNS || m.length % 2 === 0) return false;
@@ -550,6 +553,16 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: h['Access-Control-Allow-Origin'] ? 204 : 403, headers: h });
     if (!h['Access-Control-Allow-Origin']) return text(403, 'このサイトからのみ使えます。', h);
 
+    // 広告と自社の案内の表示・クリックの数（12-17）。受け取るのは場所・品・種類だけ（IP・利用コード・成績は受け取らない）。
+    // 決まった組だけ数え、1つの組は1日 HIT_CAP 回で止める（KV の書き込みを使い切って AI の回数の記録を止めないため）。
+    // show は画面の側で 10回に1回だけ送る（数は10倍して読む）。
+    if (url.pathname === '/hit' && req.method === 'POST') {
+      const b = (await req.json().catch(() => ({}))) as { k?: unknown; e?: unknown };
+      if (typeof b.k !== 'string' || !HIT_KEYS.has(b.k) || (b.e !== 'show' && b.e !== 'click')) return text(400, 'bad', h);
+      const key = `stat:${today()}:ad:${b.k}:${b.e}`;
+      if ((await count(env.LIMITS, key)) < HIT_CAP) await bump(env.LIMITS, key, 800);
+      return new Response(null, { status: 204, headers: h });
+    }
     if (url.pathname === '/ask' && req.method === 'POST') return ask(req, env, h);
     if (url.pathname === '/grade' && req.method === 'POST') return grade(req, env, h);
     if (url.pathname === '/analyze' && req.method === 'POST') return analyze(req, env, h);

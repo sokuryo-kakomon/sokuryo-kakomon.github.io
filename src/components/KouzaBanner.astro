@@ -18,7 +18,7 @@ const ads = only === undefined ? all : [all[only]];
 <template data-ad data-ad-always={always ? '' : undefined}>
 <div class="kb-row">
   {ads.map((a) => (
-    <div class="card kb-card">
+    <div class="card kb-card" data-hit="books:kouza">
       <p class="kb-lab"><span class="kb-chip">PR（広告）</span>講座で学ぶなら</p>
       <div class="kb-ad" role="group" aria-label={'広告：' + a.label}><Fragment set:html={a.html} /></div>
     </div>
