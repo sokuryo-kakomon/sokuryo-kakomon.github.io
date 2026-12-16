@@ -47,6 +47,8 @@ const aiEndpoint = import.meta.env.PUBLIC_AI_ENDPOINT || '';
   {/* 広告と自社の案内の数え（場所:品 と show/click だけを中継サーバーへ。IP・成績は送らない）。show は 10回に1回だけ送る */}
   <script is:inline define:vars={{ ep: aiEndpoint }}>window.__hit = function (k, e) { try { if (!ep || !k) return; if (e === 'show' && Math.random() >= 0.1) return; navigator.sendBeacon(ep + '/hit', new Blob([JSON.stringify({ k: k, e: e })], { type: 'text/plain' })); } catch (x) {} };
   document.addEventListener('click', function (ev) { var t = ev.target && ev.target.closest ? ev.target.closest('[data-hit] a, a[data-hit]') : null; if (!t) return; var w = t.closest('[data-hit]'); if (w) window.__hit(w.getAttribute('data-hit'), 'click'); }, true);</script>
+  {/* AdSense の確認用（script は動的に入れるので、審査の確かめはこの meta で通す） */}
+  <meta name="google-adsense-account" content={site.adsenseClient} />
   {/* AdSense は有料プランの間は読み込まない */}
   <script is:inline define:vars={{ client: site.adsenseClient }}>if (document.documentElement.dataset.plan !== 'paid') { var s = document.createElement('script'); s.async = true; s.crossOrigin = 'anonymous'; s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + client; document.head.appendChild(s); }</script>
   {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
