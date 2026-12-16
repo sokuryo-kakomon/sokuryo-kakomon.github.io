@@ -17,6 +17,17 @@ export async function postJson<T>(path: string, body: unknown): Promise<{ ok: bo
   return { ok: r.ok, data: await r.json().catch(() => ({ error: '通信に失敗しました。' })) };
 }
 
+// 有料プランの印（広告を出さないため）。/status で有効と分かった時に「今＋3日」を書き、無効なら消す。
+// <head> の小さな script がこれを読んで <html data-plan="paid"> を付け、広告の部品を DOM に入れない。
+export const PLAN_KEY = 'sokuryo_plan_until';
+export function markPlan(paid: boolean) {
+  try {
+    if (paid) localStorage.setItem(PLAN_KEY, String(Date.now() + 3 * 24 * 3600 * 1000));
+    else localStorage.removeItem(PLAN_KEY);
+    localStorage.setItem('sokuryo_plan_checked', String(Date.now()));
+  } catch { /* 保存できなくても動く */ }
+}
+
 // 有料プランかどうか。利用コードを中継サーバーに聞き、このタブの間は覚えておく（ページを移るたびに聞かない）。
 // 模擬試験・○× の回数の線に使う。端末側の判定なので外せるが、価値の中心の AI は中継サーバー側で止まる。
 export type PaidState = 'checking' | 'paid' | 'free';
@@ -30,6 +41,7 @@ export async function checkPaid(code: string): Promise<PaidState> {
   try {
     const { ok, data } = await postJson<{ active: boolean }>('/status', { code });
     const paid = ok && !!data.active;
+    if (ok || (data as {error?: string}).error === '利用コードが見つかりません。') markPlan(paid);
     try { sessionStorage.setItem(key, JSON.stringify({ paid, at: Date.now() })); } catch { /* 保存できなくても動く */ }
     return paid ? 'paid' : 'free';
   } catch {

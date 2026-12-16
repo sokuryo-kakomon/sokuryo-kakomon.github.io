@@ -1,3 +1,4 @@
+import NextStep from './NextStep';
 import { useEffect, useMemo, useState } from 'react';
 import { useStore } from '@nanostores/react';
 import siteJson from '../../data/site.json';
@@ -187,6 +188,8 @@ export default function MockExam() {
       const ids = run.ids.filter((id) => qs[id]?.categorySlug === c.slug);
       return { c, n: ids.length, ok: ids.filter((id) => ok.includes(id)).length };
     }).filter((r) => r.n > 0);
+    const wk = full ? byCat.filter((r) => r.n >= 2).sort((a, b) => a.ok / a.n - b.ok / b.n)[0] : undefined;
+    const weak = wk && wk.ok < wk.n ? { slug: wk.c.slug, name: wk.c.name, got: wk.ok, of: wk.n } : undefined;
     return (
       <div className="space-y-5">
         <div className="card p-6 text-center">
@@ -205,6 +208,7 @@ export default function MockExam() {
             <a className="btn btn-ghost" href="/progress/">成績表を見る</a>
           </div>
         </div>
+        {full && <NextStep weak={weak} passed={ok.length >= PASS} />}
         <div className="card p-5">
           <h2 className="text-lg mb-3">分野別</h2>
           <div className="space-y-2">

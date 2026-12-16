@@ -174,3 +174,6 @@
 /* 本文の幅。ヘッダーの「幅」で狭くできる（その人のブラウザに覚える） */
 :root { --wrap: 96rem; }
 :root[data-narrow] { --wrap: 72rem; }
+
+/* 有料プランの間は本の紹介（問題ページ）を出さない。参考書ページは除く */
+:root[data-plan="paid"] .book-note { display: none; }

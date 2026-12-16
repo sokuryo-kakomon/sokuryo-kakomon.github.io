@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useStore } from '@nanostores/react';
-import { $aiCode, AI_ENDPOINT, normalizeCode, postJson } from '../../store/ai';
+import { $aiCode, AI_ENDPOINT, normalizeCode, postJson, markPlan } from '../../store/ai';
 
 type Status = { active: boolean; todayLeft: number; monthLeft: number };
 
@@ -15,6 +15,7 @@ export default function AiPlan() {
   useEffect(() => {
     if (!code || !AI_ENDPOINT) { setStatus(null); return; }
     postJson<Status>('/status', { code }).then(({ ok, data }) => {
+      markPlan(ok && !!data.active);
       if (ok) setStatus(data); else { setStatus(null); setMsg(data.error || ''); }
     });
   }, [code]);

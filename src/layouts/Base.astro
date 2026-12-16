@@ -15,6 +15,7 @@ interface Props {
 }
 const { title, description, path, ogType = 'website', jsonLd, noindex = false, withSidebar = false } = Astro.props;
 const url = site.url + path;
+const aiEndpoint = import.meta.env.PUBLIC_AI_ENDPOINT || '';
 ---
 <!doctype html>
 <html lang="ja">
@@ -41,7 +42,10 @@ const url = site.url + path;
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet" />
-  <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsenseClient}`} crossorigin="anonymous"></script>
+  {/* 有料プランの印。<html data-plan="paid"> を付け、広告（AdSense・講座・本の PR）を読み込まない。参考書・講座のページ（data-ad-always）は除く */}
+  <script is:inline>try { if (+localStorage.getItem('sokuryo_plan_until') > Date.now()) document.documentElement.dataset.plan = 'paid'; } catch (e) {}</script>
+  {/* AdSense は有料プランの間は読み込まない */}
+  <script is:inline define:vars={{ client: site.adsenseClient }}>if (document.documentElement.dataset.plan !== 'paid') { var s = document.createElement('script'); s.async = true; s.crossOrigin = 'anonymous'; s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + client; document.head.appendChild(s); }</script>
   {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   {/* 演習・成績表など両方の試験で使うページで、?exam=hoshi なら横と上のメニューを測量士補にする（描く前に決める） */}
   <script is:inline>if (/[?&]exam=hoshi(&|$)/.test(location.search)) document.documentElement.dataset.exam = 'hoshi';</script>
@@ -54,5 +58,28 @@ const url = site.url + path;
   <Header withSidebar={withSidebar} />
   <slot />
   <Footer />
+  {/* 広告の部品は <template data-ad> に入れてある。有料プランでない時だけ写して出す（有料の間は計測の画像も読まれない）。
+     利用コードがあれば1日1回だけ /status に聞き直して印を更新する（新しい口は作らない） */}
+  <script is:inline define:vars={{ ep: aiEndpoint }}>(function () {
+    var paid = document.documentElement.dataset.plan === 'paid';
+    document.querySelectorAll('template[data-ad]').forEach(function (t) {
+      if (!paid || t.hasAttribute('data-ad-always')) t.replaceWith(t.content.cloneNode(true)); else t.remove();
+    });
+    try {
+      var code = localStorage.getItem('sokuryo_ai_code') || '';
+      code = code.replace(/^"|"$/g, '');
+      var last = +localStorage.getItem('sokuryo_plan_checked') || 0;
+      if (ep && code && Date.now() - last > 24 * 3600 * 1000) {
+        localStorage.setItem('sokuryo_plan_checked', String(Date.now()));
+        fetch(ep + '/status', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code }) })
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+          .then(function (x) {
+            if (x.ok && x.d.active) localStorage.setItem('sokuryo_plan_until', String(Date.now() + 3 * 24 * 3600 * 1000));
+            else if (x.ok || r404(x)) localStorage.removeItem('sokuryo_plan_until');
+          }).catch(function () {});
+      }
+    } catch (e) {}
+    function r404(x) { return x.d && x.d.error === '利用コードが見つかりません。'; }
+  })();</script>
 </body>
 </html>
