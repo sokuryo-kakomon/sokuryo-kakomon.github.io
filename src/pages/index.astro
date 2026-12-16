@@ -22,9 +22,9 @@ const jsonLd = {
 ---
 <Base title={title} description={description} path="/" jsonLd={jsonLd}>
   <TopHome exam="shi" bg="測">
-  <!-- 講座の広告（1画面目のすぐ下） -->
+  <!-- 講座の広告（1画面目のすぐ下・AdSense の審査の間は1枚だけ。2枚目は /books/） -->
   <section>
-    <KouzaBanner />
+    <KouzaBanner only={0} />
   </section>
 
   <!-- つかい方 -->
