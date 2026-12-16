@@ -3,8 +3,8 @@
 // 置くのはトップ（1画面目のすぐ下）と /books/ だけ。問題ページ・模擬試験の結果画面には置かない。1ページ広告2つまで。
 // only でどれか1つだけを出せる（宅建のトップは伊藤塾を TopPromo で出しているので、アガルートだけ）。
 // always＝有料プランの人にも出す（参考書・講座のページ）。それ以外は <template data-ad> に入れ、Base の script が有料でない時だけ写す。
-interface Props { only?: number; always?: boolean }
-const { only, always = false } = Astro.props;
+interface Props { only?: number; always?: boolean; place?: string }
+const { only, always = false, place = 'books' } = Astro.props;
 const all = [
   { label: '東京法経学院 測量士補', html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BGJFU+G2RNM+1NVU+6CWQP" rel="nofollow">
 <img border="0" width="300" height="300" alt="" src="https://www29.a8.net/svt/bgt?aid=261112170027&wid=003&eno=01&mid=s00000007761001068000&mc=1"></a>
@@ -18,7 +18,7 @@ const ads = only === undefined ? all : [all[only]];
 <template data-ad data-ad-always={always ? '' : undefined}>
 <div class="kb-row">
   {ads.map((a) => (
-    <div class="card kb-card" data-hit="books:kouza">
+    <div class="card kb-card" data-hit={place + ':kouza'}>
       <p class="kb-lab"><span class="kb-chip">PR（広告）</span>講座で学ぶなら</p>
       <div class="kb-ad" role="group" aria-label={'広告：' + a.label}><Fragment set:html={a.html} /></div>
     </div>

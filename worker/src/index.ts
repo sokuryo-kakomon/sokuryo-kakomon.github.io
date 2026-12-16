@@ -158,8 +158,8 @@ async function bump(kv: KVNamespace, key: string, ttlDays: number) {
 // 使われ方の記録（日ごとの回数と人数だけ。IP は残さない）。2年あまり残す。
 // stat:日付:free_q（無料の質問）・free_u（無料で使った人）・paid_q・paid_u・grade（記述の採点）・analyze（弱点分析）
 const tally = (kv: KVNamespace, day: string, what: string) => bump(kv, `stat:${day}:${what}`, 800);
-// 広告の数え（/hit）：場所:品 の組（top＝トップ・books＝参考書ページ・kekka＝模擬試験の結果）
-const HIT_KEYS = new Set(['top:kouza', 'top:kokono', 'books:kouza', 'kekka:kouza', 'kekka:ai']);
+// 広告の数え（/hit）：場所:品 の組（top＝トップ・books＝参考書ページ・kekka＝模擬試験の結果・guide＝次の資格ガイド。kekka:next＝結果から次の資格ガイドへ）
+const HIT_KEYS = new Set(['top:kouza', 'top:kokono', 'books:kouza', 'kekka:kouza', 'kekka:ai', 'guide:kouza', 'kekka:next']);
 const HIT_CAP = 25;
 
 function validMessages(m: unknown): m is Anthropic.MessageParam[] {

@@ -30,6 +30,9 @@ export default function NextStep({ weak, passed }: { weak?: Weak; passed: boolea
       ) : (
         <p className="text-sm" data-hit="kekka:ai">解いた記録から弱い分野を並べ、AI が弱点を分析します（<a href="/ai/">有料プラン・月額980円</a>）。</p>
       )}
+      {passed && (
+        <p className="mt-4 pt-3 border-t border-line text-sm" data-hit="kekka:next">基準に届いています。測量士補・測量士の資格があると、土地家屋調査士試験の午前の部が免除されます → <a href="/next/chosashi/">次の資格：土地家屋調査士</a></p>
+      )}
       {pr && weak && (
         <div className="mt-4 pt-3 border-t border-line text-sm space-y-1.5" data-hit="kekka:kouza">
           <p><span className="inline-block text-[.7rem] px-2 py-0.5 mr-2 rounded-full border border-line text-ink-soft">PR（広告）</span>正答率が低かった分野：<b>{weak.name}</b>（{weak.got}/{weak.of}）</p>

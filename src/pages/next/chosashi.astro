@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import KouzaBanner from '../../components/KouzaBanner.astro';
+import { pageTitle } from '../../lib/data';
+
+// 「次の資格」ガイド（12-17）。試験の制度の事実だけを書く（学校の比べ・順位・合格率は書かない）。
+// 出典：日本土地家屋調査士会連合会「土地家屋調査士を目指す方へ」（2026-12-17 に読んだ）。日程・会場は年で変わるので、受験案内（法務省）へ送る。
+const SRC = 'https://www.chosashi.or.jp/investigator/applicant/';
+const MOJ = 'https://www.moj.go.jp/shikaku_saiyo_index5.html'; // 日調連のページの「土地家屋調査士受験案内」のリンク先
+---
+<Base title={pageTitle('測量士補の次に：土地家屋調査士試験')} description="測量士補・測量士の資格があると、土地家屋調査士試験の筆記「午前の部」（平面測量・作図）が免除されます。試験の形と、免除された後に残る「午後の部」の中身をまとめました。" path="/next/chosashi/">
+  <main class="max-w-3xl mx-auto px-4 py-8">
+    <nav class="text-sm text-ink-soft mb-2"><a href="/">トップ</a> ／ 次の資格：土地家屋調査士</nav>
+    <h1 class="text-2xl mb-4">測量士補の次に：土地家屋調査士試験</h1>
+    <div class="space-y-4 leading-relaxed">
+      <p>土地家屋調査士は、土地や建物の位置・形・面積を調べて測り、登記（表示に関する登記）の申請を代わりに行う資格です。</p>
+      <p><b>測量士補か測量士の資格があると、筆記試験の「午前の部」が免除されます。</b>午前の部は平面測量と作図の試験で、測量士補で学んだ範囲と重なります。一級・二級建築士も同じく免除の対象です。</p>
+
+      <h2 class="text-lg pt-2">試験の形</h2>
+      <table class="w-full text-sm border-collapse">
+        <tbody class="[&_th]:text-left [&_th]:align-top [&_th]:pr-3 [&_th]:py-2 [&_th]:whitespace-nowrap [&_td]:py-2 [&_tr]:border-b [&_tr]:border-line">
+          <tr><th>受験資格</th><td>制限なし（だれでも受けられます）</td></tr>
+          <tr><th>筆記 午前の部</th><td>平面測量 10問・作図 1問<br /><b>測量士補・測量士・一級／二級建築士は免除</b></td></tr>
+          <tr><th>筆記 午後の部</th><td>択一式（5択）20問：民法・不動産登記法・土地家屋調査士法など<br />書式（記述）2問：土地・建物から各1問<br />時間は2時間30分</td></tr>
+          <tr><th>口述</th><td>筆記の合格者だけ。1人15分ほどの面接</td></tr>
+          <tr><th>時期</th><td>筆記は例年10月第3週の日曜日。口述は1月中旬。願書は7月下旬〜8月中旬に各地の法務局で配布・受付</td></tr>
+        </tbody>
+      </table>
+      <p class="text-sm text-ink-soft">出典：<a href={SRC} target="_blank" rel="noopener">日本土地家屋調査士会連合会「土地家屋調査士を目指す方へ」</a>。その年の日程・会場・申請の方法は、<a href={MOJ} target="_blank" rel="noopener">法務省の土地家屋調査士試験の案内</a>で確かめてください。</p>
+
+      <h2 class="text-lg pt-2">免除のあとに残るもの</h2>
+      <p>午前の部が免除されると、残るのは午後の部です。<b>民法・不動産登記法などの択一 20問</b>と、土地・建物の<b>書式 2問</b>を、2時間30分で解きます。</p>
+      <p>このサイトは測量士・測量士補の過去問のサイトで、土地家屋調査士試験の問題は載せていません。</p>
+    </div>
+
+    <section class="mt-8">
+      <h2 class="text-lg mb-1">講座の広告</h2>
+      <p class="text-sm text-ink-soft mb-3">以下は広告です（当サイトが選んだものではありません）。</p>
+      <KouzaBanner place="guide" />
+    </section>
+  </main>
+</Base>
